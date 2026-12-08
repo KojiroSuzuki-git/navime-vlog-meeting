@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vlog撮影 事前ミーティングの日程</title>
+<style>
+  :root {
+    --ink: #1F2933; --body: #3C4654; --muted: #6B7685; --line: #DDE3EA;
+    --paper: #FFFFFF; --bg: #F5F7FA; --blue: #2F6FC8; --blue-tint: #E8F0FC; --orange: #E8762B; --orange-tint: #FDF1E8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; -webkit-text-size-adjust: 100%; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 24px 16px 48px; }
+  header { margin-bottom: 20px; }
+  .brand { font-size: 14px; font-weight: 700; color: var(--blue); letter-spacing: .5px; }
+  h1 { font-size: 24px; font-weight: 800; line-height: 1.35; margin-top: 6px; }
+  .intro { font-size: 15px; color: var(--body); margin-top: 10px; }
+  .box { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px 16px; margin-bottom: 16px; }
+  .step { font-size: 13px; font-weight: 700; color: var(--blue); }
+  h2 { font-size: 18px; font-weight: 800; margin: 2px 0 12px; }
+
+  /* 何番目の希望を選んでいるか */
+  .ranks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .rank { border: 1px solid var(--line); border-radius: 10px; background: var(--paper); padding: 10px 6px; text-align: center; cursor: pointer; font: inherit; color: var(--ink); }
+  .rank .r { font-size: 13px; font-weight: 700; color: var(--muted); display: block; }
+  .rank .v { font-size: 14px; font-weight: 700; display: block; min-height: 22px; }
+  .rank .v.empty { color: #A3ADB9; font-weight: 400; }
+  .rank.now { border: 2px solid var(--blue); background: var(--blue-tint); padding: 9px 5px; }
+  .rank.now .r { color: var(--blue); }
+
+  /* カレンダー */
+  .month { font-size: 16px; font-weight: 800; margin-bottom: 8px; }
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .cal .h { font-size: 12px; font-weight: 700; text-align: center; color: var(--muted); padding-bottom: 2px; }
+  .cal .h.sat { color: var(--blue); } .cal .h.sun { color: #C8452B; }
+  .day { aspect-ratio: 1 / 1; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 15px; color: #B8C0CA; border: none; background: transparent; font-family: inherit; }
+  button.day { background: var(--blue); color: #FFFFFF; font-weight: 800; cursor: pointer; }
+  button.day.sel { background: var(--orange); }
+  button.day .dots { font-size: 9px; line-height: 1; height: 9px; margin-top: 2px; letter-spacing: 1px; }
+  .legend { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .legend b { color: var(--blue); }
+
+  /* 時間 */
+  .times-head { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+  .times-note { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .times { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .slot { border: 1px solid var(--line); border-radius: 10px; background: var(--paper); padding: 12px 8px; font: inherit; font-size: 16px; font-weight: 700; color: var(--ink); cursor: pointer; }
+  .slot.taken { background: var(--orange-tint); border-color: var(--orange); color: var(--orange); }
+  .placeholder { font-size: 14px; color: var(--muted); text-align: center; padding: 12px 0; }
+
+  /* まとめ */
+  label.f { display: block; font-size: 14px; font-weight: 700; margin: 4px 0 6px; }
+  input[type=text], textarea { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 12px; font: inherit; font-size: 16px; color: var(--ink); background: #FFFFFF; }
+  textarea { min-height: 72px; resize: vertical; }
+  .summary { list-style: none; margin: 4px 0 14px; }
+  .summary li { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .summary li:last-child { border-bottom: none; }
+  .summary .r { font-weight: 800; color: var(--blue); width: 72px; flex: none; white-space: nowrap; }
+  .summary .v { flex: 1; font-weight: 700; }
+  .summary .v.empty { color: #A3ADB9; font-weight: 400; }
+  .summary .x { border: none; background: none; color: var(--muted); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
+  .btn { display: block; width: 100%; border: none; border-radius: 12px; padding: 15px; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; margin-top: 10px; text-align: center; text-decoration: none; }
+  .btn.main { background: var(--blue); color: #FFFFFF; }
+  .btn[aria-disabled=true] { background: #C9D1DB; color: #FFFFFF; pointer-events: none; border: none; }
+  .msg { font-size: 13px; color: var(--muted); margin-top: 8px; text-align: center; min-height: 20px; }
+  .msg.err { color: #C8452B; }
+  .done { padding-top: 40px; }
+  .donebox { text-align: center; padding: 32px 20px; }
+  .donebox .check { width: 64px; height: 64px; margin: 0 auto 12px; border-radius: 50%; background: var(--blue); color: #FFFFFF; font-size: 34px; font-weight: 800; line-height: 64px; }
+  .donebox .summary { text-align: left; margin-top: 16px; }
+  footer { font-size: 12px; color: var(--muted); text-align: center; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap" id="form">
+  <header>
+    <p class="brand">NaviMe 運営事務局</p>
+    <h1>Vlog撮影 事前ミーティングの<br>ご都合をお聞かせください</h1>
+    <p class="intro">ミーティングは30分ほどです。下のカレンダーから、ご都合のよい日時を第3希望まで選んでください。</p>
+  </header>
+
+  <section class="box">
+    <p class="step">1</p>
+    <h2>どの希望を選びますか</h2>
+    <div class="ranks" id="ranks"></div>
+  </section>
+
+  <section class="box">
+    <p class="step">2</p>
+    <h2>日にちを選ぶ</h2>
+    <p class="month">2026年12月</p>
+    <div class="cal" id="cal"></div>
+    <p class="legend"><b>青い日</b>から選べます。選んだ日はオレンジになります。</p>
+  </section>
+
+  <section class="box" id="timeBox">
+    <p class="step">3</p>
+    <h2>時間を選ぶ</h2>
+    <div id="times"><p class="placeholder">先に日にちを選んでください</p></div>
+  </section>
+
+  <section class="box">
+    <p class="step">4</p>
+    <h2>確認して送る</h2>
+    <ul class="summary" id="summary"></ul>
+    <label class="f" for="name">お名前（NaviMeのガイド名）</label>
+    <input type="text" id="name" autocomplete="name" placeholder="例：山田 花子">
+    <label class="f" for="note" style="margin-top:12px">ひとこと（あれば）</label>
+    <textarea id="note" placeholder="例：平日は19時以降だと助かります"></textarea>
+    <button class="btn main" id="send" type="button" aria-disabled="true">送信する</button>
+    <p class="msg" id="msg">第1希望とお名前を入れると送れます</p>
+  </section>
+
+  <footer>お送りいただいた内容をもとに、運営から日時をご連絡します。</footer>
+</div>
+<div class="wrap done" id="done" hidden>
+  <p class="brand">NaviMe 運営事務局</p>
+  <div class="box donebox">
+    <p class="check">✓</p>
+    <h1>受け付けました</h1>
+    <p class="intro">ご回答ありがとうございます。<br>日時が決まりましたら、運営からご連絡します。</p>
+    <ul class="summary" id="doneList"></ul>
+  </div>
+  <footer>このページは閉じて大丈夫です。</footer>
+</div>
+
+<script>
+// ここを書き換えると、日にち・時間を変えられます
+const YEAR = 2026, MONTH = 12;                 // 2026年12月
+const DAYS = [12, 13, 14, 18, 19, 20];         // 選べる日
+const START_HOURS = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]; // 1時間ごとの開始時刻
+// 回答の送り先（Google Apps Script のウェブアプリのURL）
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbwAs_wwkf0UFXrWczx7dCKbH1zRZnH97lBSciT8dld_ynDgOWpu_9xDaGAMql2-5gf-/exec";
+
+const WEEK = ["日", "月", "火", "水", "木", "金", "土"];
+const picks = [null, null, null];   // {day, hour}
+let current = 0;                    // いま選んでいる希望（0=第1）
+let openDay = null;                 // 時間を表示している日
+
+const $ = (id) => document.getElementById(id);
+const wd = (d) => WEEK[new Date(YEAR, MONTH - 1, d).getDay()];
+const label = (p) => `12月${p.day}日（${wd(p.day)}） ${p.hour}:00〜${p.hour + 1}:00`;
+const short = (p) => `${p.day}日（${wd(p.day)}）${p.hour}時〜`;
+
+function renderRanks() {
+  const box = $("ranks"); box.textContent = "";
+  picks.forEach((p, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "rank" + (i === current ? " now" : "");
+    const r = document.createElement("span"); r.className = "r"; r.textContent = `第${i + 1}希望`;
+    const v = document.createElement("span"); v.className = "v" + (p ? "" : " empty"); v.textContent = p ? short(p) : "未選択";
+    b.append(r, v);
+    b.addEventListener("click", () => { current = i; if (p) openDay = p.day; renderAll(); });
+    box.append(b);
+  });
+}
+
+function renderCal() {
+  const cal = $("cal"); cal.textContent = "";
+  ["月", "火", "水", "木", "金", "土", "日"].forEach((w, i) => {
+    const h = document.createElement("p"); h.className = "h" + (i === 5 ? " sat" : i === 6 ? " sun" : ""); h.textContent = w; cal.append(h);
+  });
+  const first = new Date(YEAR, MONTH - 1, 1).getDay();      // 0=日
+  const lead = (first + 6) % 7;                              // 月曜はじまり
+  const last = new Date(YEAR, MONTH, 0).getDate();
+  for (let i = 0; i < lead; i++) cal.append(document.createElement("span"));
+  for (let d = 1; d <= last; d++) {
+    if (DAYS.includes(d)) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "day" + (picks.some((p) => p && p.day === d) || openDay === d ? " sel" : "");
+      const n = document.createElement("span"); n.textContent = d;
+      const dots = document.createElement("span"); dots.className = "dots";
+      dots.textContent = picks.map((p, i) => (p && p.day === d ? "①②③"[i] : "")).join("");
+      b.append(n, dots);
+      b.setAttribute("aria-label", `12月${d}日`);
+      b.addEventListener("click", () => { openDay = d; renderAll(); $("timeBox").scrollIntoView({ behavior: "smooth", block: "start" }); });
+      cal.append(b);
+    } else {
+      const s = document.createElement("span"); s.className = "day"; s.textContent = d; cal.append(s);
+    }
+  }
+}
+
+function renderTimes() {
+  const box = $("times"); box.textContent = "";
+  if (openDay === null) { const p = document.createElement("p"); p.className = "placeholder"; p.textContent = "先に日にちを選んでください"; box.append(p); return; }
+  const head = document.createElement("p"); head.className = "times-head"; head.textContent = `12月${openDay}日（${wd(openDay)}）`;
+  const note = document.createElement("p"); note.className = "times-note"; note.textContent = `第${current + 1}希望にする時間を選んでください（1時間の幅で、その間の30分ほどです）`;
+  const grid = document.createElement("div"); grid.className = "times";
+  START_HOURS.forEach((h) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "slot";
+    const owner = picks.findIndex((p) => p && p.day === openDay && p.hour === h);
+    b.textContent = `${h}:00〜${h + 1}:00` + (owner >= 0 ? `（第${owner + 1}）` : "");
+    if (owner >= 0) b.classList.add("taken");
+    b.addEventListener("click", () => {
+      if (owner >= 0 && owner !== current) picks[owner] = null;   // 同じ枠は2つの希望に入れない
+      picks[current] = { day: openDay, hour: h };
+      const next = picks.findIndex((p) => !p);
+      if (next >= 0) { current = next; openDay = null; window.scrollTo({ top: 0, behavior: "smooth" }); }
+      renderAll();
+    });
+    grid.append(b);
+  });
+  box.append(head, note, grid);
+}
+
+function renderSummary() {
+  const ul = $("summary"); ul.textContent = "";
+  picks.forEach((p, i) => {
+    const li = document.createElement("li");
+    const r = document.createElement("span"); r.className = "r"; r.textContent = `第${i + 1}希望`;
+    const v = document.createElement("span"); v.className = "v" + (p ? "" : " empty"); v.textContent = p ? label(p) : "未選択";
+    li.append(r, v);
+    if (p) {
+      const x = document.createElement("button"); x.type = "button"; x.className = "x"; x.textContent = "取り消す";
+      x.addEventListener("click", () => { picks[i] = null; current = i; renderAll(); });
+      li.append(x);
+    }
+    ul.append(li);
+  });
+  updateSend();
+}
+
+function updateSend() {
+  const ok = picks[0] && $("name").value.trim();
+  $("send").setAttribute("aria-disabled", ok ? "false" : "true");
+  const m = $("msg"); m.className = "msg";
+  m.textContent = ok ? "" : "第1希望とお名前を入れると送れます";
+}
+
+let sending = false;
+function send() {
+  if (sending) return;
+  const m = $("msg");
+  if (!picks[0] || !$("name").value.trim()) { m.className = "msg err"; m.textContent = "第1希望とお名前を入れてください"; return; }
+  sending = true;
+  const b = $("send"); b.textContent = "送信中…"; b.setAttribute("aria-disabled", "true");
+  const data = { name: $("name").value.trim(), note: $("note").value.trim(), p1: label(picks[0]), p2: picks[1] ? label(picks[1]) : "", p3: picks[2] ? label(picks[2]) : "" };
+  const fail = () => { sending = false; b.textContent = "送信する"; updateSend(); m.className = "msg err"; m.textContent = "送信できませんでした。時間をおいて、もう一度お試しください"; };
+  const ok = () => {
+    const ul = $("doneList"); ul.textContent = "";
+    [data.p1, data.p2, data.p3].forEach((v, i) => { if (!v) return; const li = document.createElement("li"); const r = document.createElement("span"); r.className = "r"; r.textContent = `第${i + 1}希望`; const t = document.createElement("span"); t.className = "v"; t.textContent = v; li.append(r, t); ul.append(li); });
+    $("form").hidden = true; $("done").hidden = false; window.scrollTo(0, 0);
+  };
+  if (!ENDPOINT) { setTimeout(ok, 300); return; }   // 送り先が空のとき（試し用）は送らない
+  fetch(ENDPOINT, { method: "POST", body: JSON.stringify(data) })
+    .then((r) => r.json())
+    .then((res) => (res && res.ok ? ok() : fail()))
+    .catch(fail);
+}
+
+$("name").addEventListener("input", updateSend);
+$("note").addEventListener("input", updateSend);
+$("send").addEventListener("click", send);
+
+function renderAll() { renderRanks(); renderCal(); renderTimes(); renderSummary(); }
+renderAll();
+</script>
+</body>
+</html>
